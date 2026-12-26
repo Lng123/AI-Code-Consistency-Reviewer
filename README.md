@@ -49,32 +49,58 @@ Structured Review Findings
 
 ## Getting Started
 
-### Prerequisites
+### Install the tools
+Install [JDK 21](https://adoptium.net), then Maven and Ollama.
 
-- Java 21 or later
-- Maven
-- [Ollama](https://ollama.com/) installed with a compatible model downloaded
+**Windows**
+- Ollama: `winget install Ollama.Ollama`, or use [ollama.com/download](https://ollama.com/download).
+- Maven: unzip the binary zip from [maven.apache.org](https://maven.apache.org/download.cgi) and add its `bin` folder to `Path`.
+- Set `JAVA_HOME` to your JDK folder (the Adoptium installer can do this).
 
-### Running the Application
+**macOS**
+- Ollama: install the app from [ollama.com/download](https://ollama.com/download) and open it once.
+- Maven: `brew install maven` (needs [Homebrew](https://brew.sh)).
 
-1. Start Ollama and ensure the configured model is available.
-2. Run the Spring Boot application:
+**Linux (Ubuntu or Debian)**
+- Ollama: `curl -fsSL https://ollama.com/install.sh | sh`
+- Maven: `sudo apt update && sudo apt install maven`
 
-```bash
-mvn spring-boot:run
-```
+Open a new terminal and check: `java -version`, `mvn -v` (should show Java 21 or later) and `ollama --version`.
 
-3. Open the application in your browser at:
+### Run the app
+In the project folder:
 
-```text
-http://localhost:8080
-```
+1. `ollama pull qwen2.5-coder:7b` (a download of several GB)
+2. `mvn test`
+3. `mvn spring-boot:run`
+4. Open http://localhost:8080
+
+Use another model with the `OLLAMA_MODEL` environment variable.
+Each input is limited to 8,000 characters.
+
+## Try it
+Existing:
+
+    public void validatePayment(Payment payment) {
+        if (payment == null) throw new PaymentValidationException("Payment is required");
+    }
+
+Proposed:
+
+    public void check_transaction(Payment p) {
+        if (p == null) throw new RuntimeException("bad");
+    }
+
+Expect naming and exception-handling findings.
 
 ## Scope
 
 This MVP focuses on comparing manually supplied reference and proposed code. It does not execute submitted code or modify source files.
 
 AI-generated findings are intended as recommendations and should be reviewed by a developer.
+
+## Demo
+![Review results](/images/results.png)
 
 ## License
 
