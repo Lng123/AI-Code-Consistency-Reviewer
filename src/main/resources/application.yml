@@ -1,9 +1,0 @@
-server:
-  address: 127.0.0.1
-spring:
-  mvc:
-    problemdetails:
-      enabled: true
-ai:
-  base-url: ${OLLAMA_URL:http://localhost:11434}
-  model: ${OLLAMA_MODEL:qwen2.5-coder:7b}
