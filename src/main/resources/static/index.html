@@ -8,6 +8,9 @@
 <body>
 <h1>AI Code Consistency Reviewer</h1>
 <p>Check whether new code follows the patterns of your existing code.</p>
+<p><label>Public GitHub PR link <input id="prUrl" type="url" size="50"></label>
+<button id="reviewPr">Review PR</button></p>
+<p>Or paste code:</p>
 <div class="panes">
   <label>Existing code<textarea id="existing" maxlength="8000" spellcheck="false"></textarea></label>
   <label>Proposed code<textarea id="proposed" maxlength="8000" spellcheck="false"></textarea></label>

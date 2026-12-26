@@ -21,7 +21,11 @@ public class ReviewService {
     public ReviewResponse review(ReviewRequest request) {
         check(request.existingCode(), "Existing code");
         check(request.proposedCode(), "Proposed code");
-        String raw = ai.analyze(request.existingCode(), request.proposedCode());
+        return analyze(request.existingCode(), request.proposedCode());
+    }
+
+    ReviewResponse analyze(String existing, String proposed) {
+        String raw = ai.analyze(existing, proposed);
         try {
             ReviewResponse response = mapper.readValue(raw, ReviewResponse.class);
             if (response == null || blank(response.summary()) || response.findings() == null
