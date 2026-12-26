@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Code Consistency Reviewer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h1>AI Code Consistency Reviewer</h1>
+<p>Check whether new code follows the patterns of your existing code.</p>
+<div class="panes">
+  <label>Existing code<textarea id="existing" maxlength="8000" spellcheck="false"></textarea></label>
+  <label>Proposed code<textarea id="proposed" maxlength="8000" spellcheck="false"></textarea></label>
+</div>
+<button id="review">Review code</button>
+<p id="status" role="status"></p>
+<section id="results"></section>
+<script src="app.js"></script>
+</body>
+</html>
