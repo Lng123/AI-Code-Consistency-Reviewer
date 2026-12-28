@@ -3,21 +3,48 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Code Consistency Reviewer</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
-<h1>AI Code Consistency Reviewer</h1>
-<p>Check whether new code follows the patterns of your existing code.</p>
-<p><label>Public GitHub PR link <input id="prUrl" type="url" size="50"></label>
-<button id="reviewPr">Review PR</button></p>
-<p>Or paste code:</p>
-<div class="panes">
-  <label>Existing code<textarea id="existing" maxlength="8000" spellcheck="false"></textarea></label>
-  <label>Proposed code<textarea id="proposed" maxlength="8000" spellcheck="false"></textarea></label>
-</div>
-<button id="review">Review code</button>
-<p id="status" role="status"></p>
-<section id="results"></section>
-<script src="app.js"></script>
+<header>
+  <strong>Consistency Reviewer</strong>
+  <span>Runs locally with Ollama</span>
+</header>
+<main>
+  <h1>Does this change fit your codebase?</h1>
+  <nav role="group" aria-label="Review type">
+    <button id="tabPr" aria-pressed="true">Pull request</button>
+    <button id="tabCode" aria-pressed="false">Paste code</button>
+  </nav>
+
+  <section id="prPanel" class="panel">
+    <div class="endpoint"><b>POST</b><code>/api/reviews/pr</code></div>
+    <div class="row">
+      <input id="prUrl" type="url" aria-label="Public GitHub PR link" placeholder="https://github.com/owner/repo/pull/1">
+      <button id="reviewPr" class="primary">Review PR</button>
+    </div>
+  </section>
+
+  <section id="codePanel" class="panel" hidden>
+    <div class="endpoint"><b>POST</b><code>/api/reviews</code></div>
+    <div class="panes">
+      <label>Existing code<textarea id="existing" maxlength="8000" spellcheck="false"></textarea></label>
+      <label>Proposed code<textarea id="proposed" maxlength="8000" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row end">
+      <button id="sample">Load sample</button>
+      <button id="review" class="primary">Review code</button>
+    </div>
+  </section>
+
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+  <details id="raw" hidden>
+    <summary>Raw JSON response</summary>
+    <button id="copy">Copy</button>
+    <pre id="json"></pre>
+  </details>
+</main>
+<script src="app.js?v=6"></script>
 </body>
 </html>
