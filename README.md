@@ -1,6 +1,6 @@
 # AI Code Consistency Reviewer
 
-An AI-powered code review tool that compares proposed code against existing code to identify potential inconsistencies in naming, implementation patterns, and duplicated logic.
+An AI-powered code review tool that compares proposed code or GitHub pull requests against existing code to identify potential inconsistencies in naming, implementation patterns, and duplicated logic.
 
 ## Overview
 
@@ -10,7 +10,8 @@ Rather than performing a general code review, the focus is on maintaining consis
 
 ## Features
 
-- Compare existing reference code against proposed code.
+- Review a public GitHub pull request by pasting its link.
+- Compare pasted reference code against proposed code.
 - Identify potential naming inconsistencies.
 - Flag potentially duplicated logic.
 - Highlight differences in implementation patterns.
@@ -35,7 +36,7 @@ Frontend
 Spring Boot REST API
    |
    v
-Review Service
+Review Service / PR Review Service  -->  GitHub (PR files)
    |
    v
 AI Service
@@ -76,7 +77,15 @@ In the project folder:
 4. Open http://localhost:8080
 
 Use another model with the `OLLAMA_MODEL` environment variable.
-Each input is limited to 8,000 characters.
+
+## Usage
+
+**Pull request:** paste a public PR link and click **Review PR**.
+- Reviews up to 5 changed Java files and lists any it skips.
+- Compares each file with its previous version and up to 2 related files, chosen by class-name suffix (such as `*Service.java`).
+- GitHub allows about 60 unauthenticated API requests an hour; each review uses 3.
+
+**Paste code:** enter existing and proposed code, up to 8,000 characters each.
 
 ## Try it
 Existing:
@@ -95,12 +104,16 @@ Expect naming and exception-handling findings.
 
 ## Scope
 
-This MVP focuses on comparing manually supplied reference and proposed code. It does not execute submitted code or modify source files.
+Supports pasted code and public GitHub PRs (Java files only). It does not post comments, access private repositories, execute submitted code or modify source files. Pasted code and fetched files are analyzed by your local model.
 
 AI-generated findings are intended as recommendations and should be reviewed by a developer.
 
 ## Demo
-![Review results](/images/results.png)
+![Review results shipping](/images/shipping_demo.png)
+
+![Review results order](/images/order_demo.png)
+
+![Review results refund](/images/refund_demo.png)
 
 ## License
 
